@@ -1,0 +1,27 @@
+[package]
+name = "arweave-rust"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ar-client = {path = "../ar-client", default-features = false, optional = true}
+ar-errors = {path = "../ar-errors", default-features = false, optional = true}
+ar-core = {path = "../ar-core", default-features = false, optional = true}
+ar-substrate = {path = "../ar-substrate", default-features = false, optional = true}
+ar-runtime-interface = {path = "../ar-runtime-interface", default-features = false, optional = true}
+
+[features]
+default = ["std"]
+std = [
+    "ar-errors?/std",
+    "ar-core?/std",
+    "ar-substrate?/std",
+    "ar-runtime-interface?/std"
+]
+serde = [
+    "ar-core?/serde",
+]

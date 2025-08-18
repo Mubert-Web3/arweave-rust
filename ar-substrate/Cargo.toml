@@ -1,0 +1,37 @@
+[package]
+name = "ar-substrate"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ar-errors = {workspace = true, features = ["alloc"], optional = true}
+ar-core = {workspace = true, optional = true}
+
+scale-codec = { package = "parity-scale-codec", version = "3.6.12", default-features = false, features = [
+    "derive",
+] }
+
+sp-core = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-externalities = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-runtime-interface = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+
+serde_json = {version = "1.0.132",features = ["alloc"], default-features = false}
+
+[features]
+alloc = []
+default = ["std"]
+std = [
+    "sp-core/std",
+    "sp-runtime/std",
+    "sp-runtime-interface/std",
+    "sp-externalities/std",
+    "scale-codec/std",
+    "ar-errors/std",
+    "ar-core/std",
+    "serde_json/std"
+]

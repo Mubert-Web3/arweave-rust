@@ -1,0 +1,38 @@
+[package]
+name = "ar-client"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ar-errors = {workspace = true, features = ["std"]}
+ar-core = {workspace = true, features = ["std"]}
+
+futures = {version = "0.3.31", default-features = false, features = ["alloc"]}
+async-trait ={version =  "0.1.88", default-features = false}
+pretend = {version = "0.4.0", default-features = false}
+reqwest = { version = "0.11.20", default-features = false, features = ["rustls-tls", "json"]}
+serde_json = {version = "1.0.132",features = ["alloc"], default-features = false}
+serde = { version = "1.0.214", features = ["derive","alloc"] , default-features = false}
+url = {version = "2.5.4",default-features = false}
+thiserror = { version = "2.0.12" , default-features = false}
+log = {version = "0.4.27", default-features = false}
+
+[dev-dependencies]
+serde_json = {version = "1.0.132",features = ["alloc"], default-features = false}
+tokio-test = "0.4.2"
+tokio = { version = "1.47.1", features = ["full"]}
+httpmock = "0.6"
+
+[features]
+default = ["std"]
+std = [
+    "futures/std",
+    "url/std",
+    "ar-errors/std",
+    "ar-core/std",
+    "serde/std",
+]

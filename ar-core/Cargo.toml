@@ -1,0 +1,42 @@
+[package]
+name = "ar-core"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+ar-errors.workspace = true
+
+rsa = { version = "0.10.0-rc.3", default-features = false, features = ["sha2", "encoding"] }
+rand = { version = "0.9.2", default-features = true, optional = true }
+base64 = { version = "0.22.1" , default-features = false, features = ["alloc"]}
+jsonwebkey = { version = "0.3.5", features = ["jwt-convert", "yasna"] , default-features = false, optional = true}
+serde = { version = "1.0.214", features = ["derive","alloc"] , default-features = false, optional = true}
+borsh = {version = "0.9.3", default-features = false}
+log = { version = "0.4.22", default-features = false }
+serde_json = {version = "1.0.132",features = ["alloc"], default-features = false}
+serde-aux = {version = "4.7.0", default-features = false}
+
+[dev-dependencies]
+serde_json = {version = "1.0.132",features = ["alloc"], default-features = false}
+tokio-test = "0.4.2"
+tokio = { version = "1.47.1", features = ["full"]}
+
+[features]
+alloc = []
+default = ["std"]
+std = [
+    "ar-errors/std",
+    "rsa/std",
+    "rand/std",
+    "base64/std",
+    "serde/std",
+    "borsh/std",
+    "serde_json/std",
+    "jsonwebkey/yasna",
+    "jsonwebkey/jwt-convert"
+]
+serde = ["dep:serde"]

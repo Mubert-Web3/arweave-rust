@@ -1,3 +1,5 @@
 /target
 .wallet.json
 data
+.ignored
+.idea
